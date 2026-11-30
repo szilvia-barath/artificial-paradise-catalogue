@@ -1,0 +1,158 @@
+@prefix ap:      <https://szilvia-barath.github.io/artificial-paradise-catalogue/vocab/> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix prov:    <http://www.w3.org/ns/prov#> .
+@prefix crm:     <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+
+# Vocabulary of the Artificial Paradise catalogue, draft for version 0.2.
+# The concepts restate the allowed values of datapackage.json and the meanings
+# given in DATA-NOTES.md. Nothing here adds a value the catalogue does not use,
+# except the empty certainty scale at the end, which is a placeholder.
+# Licence: CC BY 4.0, Szilvia Baráth.
+
+ap: a owl:Ontology ;
+    dcterms:title "Artificial Paradise catalogue: vocabulary"@en ;
+    dcterms:creator "Szilvia Baráth" ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    owl:versionInfo "0.2-draft" ;
+    rdfs:comment "Concepts and a few properties for the decisions and the hang of the digital reconstruction of Kristóf Szabó's exhibition Artificial Paradise (MAMŰ Gallery, Budapest, 2025). Base IRIs are provisional until a persistent namespace is registered."@en .
+
+# ---------------------------------------------------------------- status
+
+ap:status a skos:ConceptScheme ;
+    skos:prefLabel "Status of a decision or a value"@en ;
+    skos:definition "How the result is known. Used as the interpretation type of a HiCO interpretation act."@en .
+
+ap:measured a skos:Concept ; skos:inScheme ap:status ; skos:topConceptOf ap:status ;
+    skos:prefLabel "measured"@en ;
+    skos:definition "Taken from a stated measurement or directly from a primary source. For canvases, the size listed on the room sheet."@en .
+ap:inferred a skos:Concept ; skos:inScheme ap:status ; skos:topConceptOf ap:status ;
+    skos:prefLabel "inferred"@en ;
+    skos:definition "Worked out from photographs, the panorama, the plan or the room sheet."@en .
+ap:invented a skos:Concept ; skos:inScheme ap:status ; skos:topConceptOf ap:status ;
+    skos:prefLabel "invented"@en ;
+    skos:definition "No evidence behind it."@en .
+ap:omitted a skos:Concept ; skos:inScheme ap:status ; skos:topConceptOf ap:status ;
+    skos:prefLabel "omitted"@en ;
+    skos:definition "It existed in the gallery and was left out."@en .
+ap:not-recorded a skos:Concept ; skos:inScheme ap:status ; skos:topConceptOf ap:status ;
+    skos:prefLabel "not recorded"@en ;
+    skos:definition "The log does not say how the value was reached."@en .
+ap:not-applicable a skos:Concept ; skos:inScheme ap:status ; skos:topConceptOf ap:status ;
+    skos:prefLabel "not applicable"@en ;
+    skos:definition "The question does not arise: records of method, presentation choices."@en .
+
+# ---------------------------------------------------------------- element role
+
+ap:element-role a skos:ConceptScheme ;
+    skos:prefLabel "Role of the element a decision is about"@en .
+
+ap:container a skos:Concept ; skos:inScheme ap:element-role ; skos:topConceptOf ap:element-role ;
+    skos:prefLabel "container"@en ; skos:definition "The gallery as a building."@en .
+ap:exhibition a skos:Concept ; skos:inScheme ap:element-role ; skos:topConceptOf ap:element-role ;
+    skos:prefLabel "exhibition"@en ; skos:definition "What the exhibition put into the gallery that is not a work, such as the printed sheets."@en .
+ap:artwork a skos:Concept ; skos:inScheme ap:element-role ; skos:topConceptOf ap:element-role ;
+    skos:prefLabel "artwork"@en ; skos:definition "The works and their parts."@en .
+ap:presentation a skos:Concept ; skos:inScheme ap:element-role ; skos:topConceptOf ap:element-role ;
+    skos:prefLabel "presentation"@en ; skos:definition "Belongs to the digital exhibition only: sound placing, the tour, image effects, video delivery."@en .
+ap:record a skos:Concept ; skos:inScheme ap:element-role ; skos:topConceptOf ap:element-role ;
+    skos:prefLabel "record"@en ; skos:definition "A decision about the documentation itself."@en .
+
+# ---------------------------------------------------------------- roles of agents in a decision
+
+ap:agent-role a skos:ConceptScheme ;
+    skos:prefLabel "Roles of agents in a decision"@en ;
+    skos:definition "Used with prov:hadRole on a prov:Association. One decision can have several agents in different roles."@en .
+
+ap:decider a skos:Concept, prov:Role ; skos:inScheme ap:agent-role ; skos:topConceptOf ap:agent-role ;
+    skos:prefLabel "decider"@en ;
+    skos:definition "The agent who made the decision (column decided_by). The AI assistant is the decider only where the reconstructor states that it acted without or against her instruction."@en .
+ap:log-author a skos:Concept, prov:Role ; skos:inScheme ap:agent-role ; skos:topConceptOf ap:agent-role ;
+    skos:prefLabel "log author"@en ;
+    skos:definition "The agent who wrote the entry in the development log (PROGRESS.md) where the decision is recorded. The log was written by the AI coding assistant."@en .
+ap:verifier a skos:Concept, prov:Role ; skos:inScheme ap:agent-role ; skos:topConceptOf ap:agent-role ;
+    skos:prefLabel "verifier"@en ;
+    skos:definition "The agent who confirmed the result. Recorded only where the catalogue names the agent: the artist (verification 'by artist')."@en .
+
+# ---------------------------------------------------------------- how the decider is known
+
+ap:attribution-basis a skos:ConceptScheme ;
+    skos:prefLabel "How the decider is known"@en .
+
+ap:basis-log a skos:Concept ; skos:inScheme ap:attribution-basis ; skos:topConceptOf ap:attribution-basis ;
+    skos:prefLabel "log"@en ; skos:definition "The project log says so."@en .
+ap:basis-message a skos:Concept ; skos:inScheme ap:attribution-basis ; skos:topConceptOf ap:attribution-basis ;
+    skos:prefLabel "message"@en ; skos:definition "A written message says so."@en .
+ap:basis-memory a skos:Concept ; skos:inScheme ap:attribution-basis ; skos:topConceptOf ap:attribution-basis ;
+    skos:prefLabel "memory"@en ; skos:definition "The reconstructor remembers it."@en .
+
+# ---------------------------------------------------------------- verification
+
+ap:verification a skos:ConceptScheme ;
+    skos:prefLabel "How a row was checked"@en .
+
+ap:unverified a skos:Concept ; skos:inScheme ap:verification ; skos:topConceptOf ap:verification ;
+    skos:prefLabel "unverified"@en ; skos:definition "Not checked."@en .
+ap:by-artist a skos:Concept ; skos:inScheme ap:verification ; skos:topConceptOf ap:verification ;
+    skos:prefLabel "by artist"@en ; skos:definition "Confirmed by Kristóf Szabó."@en .
+ap:by-measurement a skos:Concept ; skos:inScheme ap:verification ; skos:topConceptOf ap:verification ;
+    skos:prefLabel "by measurement"@en ; skos:definition "Checked by a measurement."@en .
+ap:by-source-check a skos:Concept ; skos:inScheme ap:verification ; skos:topConceptOf ap:verification ;
+    skos:prefLabel "by source check"@en ; skos:definition "Checked against a file or the code."@en .
+
+# ---------------------------------------------------------------- evidence classes
+
+ap:evidence-class a skos:ConceptScheme ;
+    skos:prefLabel "Evidence class"@en ;
+    skos:definition "Evidence classes C1 to C4 after Binti Musthafa and Jo (2026), https://doi.org/10.23106/dcmi.952627904. Provisional, a cross-reference only. Used as the interpretation criterion of a HiCO interpretation act."@en ;
+    dcterms:source <https://doi.org/10.23106/dcmi.952627904> .
+
+ap:C1 a skos:Concept ; skos:inScheme ap:evidence-class ; skos:topConceptOf ap:evidence-class ; skos:prefLabel "C1"@en .
+ap:C2 a skos:Concept ; skos:inScheme ap:evidence-class ; skos:topConceptOf ap:evidence-class ; skos:prefLabel "C2"@en .
+ap:C3 a skos:Concept ; skos:inScheme ap:evidence-class ; skos:topConceptOf ap:evidence-class ; skos:prefLabel "C3"@en .
+ap:C4 a skos:Concept ; skos:inScheme ap:evidence-class ; skos:topConceptOf ap:evidence-class ; skos:prefLabel "C4"@en .
+
+# ---------------------------------------------------------------- graded certainty (future work)
+
+ap:certainty-scale a skos:ConceptScheme ;
+    skos:prefLabel "Graded certainty, after Foschi, Fallavollita and Apollonio (2024)"@en ;
+    skos:scopeNote "Empty on purpose. The levels will be added once each part of the model has been graded on the scale of Foschi, Fallavollita and Apollonio (2024), Heritage 7(8): 4440-4454, https://doi.org/10.3390/heritage7080209. Planned, not done."@en ;
+    dcterms:source <https://doi.org/10.3390/heritage7080209> .
+
+ap:certaintyGrade a owl:ObjectProperty ;
+    rdfs:label "certainty grade"@en ;
+    rdfs:comment "Links a decision or a placed element to a level of ap:certainty-scale. Not used in version 0.2."@en .
+
+# ---------------------------------------------------------------- local properties
+
+ap:elementRole a owl:ObjectProperty ; rdfs:label "element role"@en ; rdfs:range skos:Concept .
+ap:verificationMethod a owl:ObjectProperty ; rdfs:label "verification"@en ; rdfs:range skos:Concept .
+ap:attributionBasis a owl:ObjectProperty ; rdfs:label "attribution basis"@en ;
+    rdfs:comment "On a prov:Association: how the agent's part is known."@en ; rdfs:range skos:Concept .
+ap:uncertainty a owl:DatatypeProperty ; rdfs:label "stated uncertainty"@en ;
+    rdfs:comment "The uncertainty as written in the catalogue, a figure or words."@en .
+ap:logLocation a owl:DatatypeProperty ; rdfs:label "log location"@en ;
+    rdfs:comment "Line of PROGRESS.md at a commit, or a file of the code, where the decision is recorded."@en .
+ap:logAttribution a owl:DatatypeProperty ; rdfs:label "attribution in the log"@en ;
+    rdfs:comment "What the log itself says about who decided: 'the owner' or 'not stated'."@en .
+ap:withdrawnOn a owl:DatatypeProperty ; rdfs:label "withdrawn on"@en ; rdfs:range xsd:date ;
+    rdfs:comment "Date a decision was taken back. Version 0.2 takes it from linked-data/revisions.csv; a later version may model it as prov:wasInvalidatedBy on the decision's outcome."@en .
+
+ap:Placement a owl:Class ; rdfs:subClassOf crm:E13_Attribute_Assignment ;
+    rdfs:label "placement"@en ;
+    rdfs:comment "The assignment of a position in the reconstruction to a work or a part of a work (one row of hang.csv)."@en .
+ap:room a owl:DatatypeProperty ; rdfs:label "room"@en .
+ap:support a owl:DatatypeProperty ; rdfs:label "support"@en .
+ap:faces a owl:DatatypeProperty ; rdfs:label "faces"@en ;
+    rdfs:comment "Plan direction the work looks towards."@en .
+ap:xMetres a owl:DatatypeProperty ; rdfs:label "x (m)"@en ;
+    rdfs:comment "Metres in the frame of the digital exhibition, from Room 1 towards Room 4. See DATA-NOTES.md."@en .
+ap:zMetres a owl:DatatypeProperty ; rdfs:label "z (m)"@en ;
+    rdfs:comment "Metres in the frame of the digital exhibition, down the plan. See DATA-NOTES.md."@en .
+ap:positionStatus a owl:ObjectProperty ; rdfs:label "position status"@en ; rdfs:range skos:Concept .
+ap:basis a owl:DatatypeProperty ; rdfs:label "basis"@en .
+ap:centreHeight a owl:ObjectProperty ; rdfs:label "centre height"@en ; rdfs:range crm:E54_Dimension .
+ap:valueStatus a owl:ObjectProperty ; rdfs:label "status of the value"@en ; rdfs:range skos:Concept .

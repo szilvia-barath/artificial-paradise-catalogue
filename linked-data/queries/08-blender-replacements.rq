@@ -1,0 +1,15 @@
+# Code-built parts replaced by photo-based Blender models, with the dates.
+PREFIX ap: <https://szilvia-barath.github.io/artificial-paradise-catalogue/vocab/>
+PREFIX hico: <http://purl.org/emmedi/hico/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX cito: <http://purl.org/spar/cito/>
+PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?old ?oldStatement ?new ?newStatement ?withdrawn WHERE {
+  ?o dcterms:identifier ?old ; dcterms:description ?oldStatement ;
+     ap:withdrawnOn ?withdrawn ; dcterms:isReplacedBy ?n .
+  ?n dcterms:identifier ?new ; dcterms:description ?newStatement .
+  FILTER (CONTAINS(LCASE(?newStatement), "blender"))
+} ORDER BY ?withdrawn

@@ -1,0 +1,10 @@
+decision_id,withdrawn_on,replaced_by,confirmed,from_text
+ap-d12,2026-11-17,ap-d82,yes,"paradata note: 'Removed on 17 Nov 2026 ... Replaced by ap-d82'"
+ap-d76,2026-11-13,,yes,"paradata statement: 'Removed on 13 Nov 2026'"
+ap-d77,2026-11-13,,yes,"paradata statement: 'Removed on 13 Nov 2026'"
+ap-d100,2026-11-19,ap-d88,yes,"paradata statement: 'Replaced on 19 Nov 2026 by the detailed model (ap-d88)'"
+ap-d106,2026-11-21,ap-d105,yes,"paradata statement: 'Replaced on 21 Nov 2026 by the Room 2 model (ap-d105)'"
+ap-d47,2026-11-17,,check,"paradata statement: 'Removed on 17 Nov 2026 with the keystoned projection'; check whether the whole decision was withdrawn"
+ap-d54,2026-11-13,,check,"paradata: 'Removed on 13 Nov 2026'; check which of the four ambience sounds"
+ap-d74,2026-11-28,,check,"paradata: 'Replaced on 28 Nov 2026'; no decision id named for the replacement"
+ap-d99,2026-11-28,,check,"paradata: 'removed on 28 Nov 2026'; check what was removed"

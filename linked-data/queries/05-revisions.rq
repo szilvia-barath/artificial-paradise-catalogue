@@ -1,0 +1,14 @@
+# Withdrawn decisions and what replaced them.
+PREFIX ap: <https://szilvia-barath.github.io/artificial-paradise-catalogue/vocab/>
+PREFIX hico: <http://purl.org/emmedi/hico/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX cito: <http://purl.org/spar/cito/>
+PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?id ?withdrawn ?replacedBy ?decider WHERE {
+  ?d dcterms:identifier ?id ; ap:withdrawnOn ?withdrawn ;
+     prov:qualifiedAssociation [ prov:hadRole ap:decider ; prov:agent/rdfs:label ?decider ] .
+  OPTIONAL { ?d dcterms:isReplacedBy/dcterms:identifier ?replacedBy }
+} ORDER BY ?withdrawn ?id

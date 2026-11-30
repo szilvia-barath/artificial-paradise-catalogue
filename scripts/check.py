@@ -202,6 +202,14 @@ if RELEASE:
     errors += [f"{c}: still empty" for c in open_cells]
     errors += [f"{c}: still has a [confirm] note" for c in confirms]
 
+# A spreadsheet error exported as text (#ERROR!, #REF!, #N/A ...) is never a value.
+SHEET_ERROR = re.compile(r"^#(ERROR!|REF!|N/A|VALUE!|NAME\?|DIV/0!|NUM!|NULL!)")
+for name, records in tables.items():
+    for n, r in enumerate(records, start=2):
+        for column, cell in r.items():
+            if cell and SHEET_ERROR.match(cell.strip()):
+                err(name, n, column, f"spreadsheet error '{cell.strip()}'. Fix the formula in the Sheet and export again.")
+
 for name, records in tables.items():
     print(f"{name}.csv: {len(records)} rows")
 print(f"Cells still to fill before a release: {len(open_cells)}")

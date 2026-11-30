@@ -1,0 +1,22 @@
+name: check
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check the tables
+        run: python scripts/check.py
+      - name: Build and validate the linked data
+        if: always()
+        run: |
+          pip install -r linked-data/requirements.txt
+          python linked-data/build.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: linked-data
+          path: linked-data/out/
