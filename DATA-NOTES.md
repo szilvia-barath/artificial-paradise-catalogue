@@ -52,7 +52,7 @@ In `paradata.csv` (113 rows): 25 measured, 56 inferred, 17 invented, 4 omitted, 
 - The two Wiena videos are not on YouTube, so `works.csv` has no address for them.
 - Most hanging heights are estimated from the photographs (±0.10 m for paintings; no figure for prints and screens).
 - The software versions that made the river textures are not recorded (Q36).
-- Not yet in this version: Linked Art JSON-LD, a IIIF manifest, and the Zenodo release.
+- Not yet in this version: Linked Art JSON-LD and a IIIF manifest.
 
 ## Left out of this export
 

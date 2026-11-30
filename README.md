@@ -4,7 +4,7 @@ This is the catalogue of my digital reconstruction of Kristóf Szabó's (Kristof
 
 The catalogue records the 17 works, where each one hung, the sources I used, and every decision of the reconstruction: what was measured, what was inferred and what was invented, who decided it and how it was checked. It follows the London Charter and the Seville Principles.
 
-Version 0.1, draft. It is not yet released on Zenodo and has no DOI.
+Version 0.1, released on Zenodo on 30 November 2026: https://doi.org/10.5281/zenodo.24669267
 
 ## What is in it
 
