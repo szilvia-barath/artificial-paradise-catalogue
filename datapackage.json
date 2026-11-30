@@ -1,0 +1,1246 @@
+{
+ "name": "artificial-paradise-catalogue",
+ "title": "Artificial Paradise: catalogue of works, hang, sources and paradata of the digital reconstruction",
+ "description": "Data and paradata for the walkable reconstruction of Kristóf Szabó's exhibition Artificial Paradise (MAMŰ Gallery, Budapest, 10–31 January 2025). No artworks, photographs, videos, sound or texts of the artist and the authors are included.",
+ "version": "0.1",
+ "homepage": "https://artificial-paradise.netlify.app/",
+ "contributors": [
+  {
+   "title": "Szilvia Baráth",
+   "role": "author"
+  }
+ ],
+ "licenses": [
+  {
+   "name": "CC0-1.0",
+   "title": "Creative Commons Zero 1.0",
+   "path": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+   "name": "CC-BY-4.0",
+   "title": "Creative Commons Attribution 4.0",
+   "path": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ ],
+ "resources": [
+  {
+   "name": "works",
+   "path": "data/works.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "description": "One record per work in the exhibition.",
+   "licenses": [
+    {
+     "name": "CC0-1.0",
+     "title": "Creative Commons Zero 1.0",
+     "path": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+   ],
+   "schema": {
+    "fields": [
+     {
+      "name": "work_id",
+      "type": "string",
+      "description": "Id of the work in this catalogue, built from its number on the room sheet.",
+      "constraints": {
+       "required": true,
+       "unique": true,
+       "pattern": "^ap-w[0-9]{2}$"
+      }
+     },
+     {
+      "name": "room_sheet_no",
+      "type": "integer",
+      "description": "Number of the work on the room sheet of the exhibition (S03 in sources.csv).",
+      "constraints": {
+       "required": true
+      }
+     },
+     {
+      "name": "title",
+      "type": "string",
+      "description": "Title of the work.",
+      "constraints": {
+       "required": true
+      }
+     },
+     {
+      "name": "title_note",
+      "type": "string",
+      "description": "Note on the title, for example an earlier title used in the walk."
+     },
+     {
+      "name": "artist",
+      "type": "string",
+      "description": "Name of the artist.",
+      "constraints": {
+       "required": true
+      }
+     },
+     {
+      "name": "year_created",
+      "type": "integer",
+      "constraints": {
+       "required": true
+      },
+      "description": "Year the work was made, as on the room sheet. Not the year of a recording or of a showing."
+     },
+     {
+      "name": "year_note",
+      "type": "string",
+      "description": "Note on the year, where the sources give more than one."
+     },
+     {
+      "name": "type",
+      "type": "string",
+      "description": "Kind of work. 'video installation': a video shown on a screen in the room (AAT 300102067, video art), as decided by the reconstructor on 14 Nov 2026. 'installation': a work built in the room from several materials.",
+      "constraints": {
+       "required": true,
+       "enum": [
+        "painting",
+        "print",
+        "video installation",
+        "installation"
+       ]
+      }
+     },
+     {
+      "name": "medium_en",
+      "type": "string",
+      "description": "Medium, in English."
+     },
+     {
+      "name": "medium_hu",
+      "type": "string",
+      "description": "Medium, in Hungarian."
+     },
+     {
+      "name": "dimensions_display",
+      "type": "string",
+      "description": "Size as it is written out for a reader, with its unit. Empty where none is listed."
+     },
+     {
+      "name": "height_cm",
+      "type": "integer",
+      "description": "Height in centimetres. Empty where no size is listed or where it is not stated which side is the height."
+     },
+     {
+      "name": "width_cm",
+      "type": "integer",
+      "description": "Width in centimetres. Empty where no size is listed or where it is not stated which side is the width."
+     },
+     {
+      "name": "dimensions_note",
+      "type": "string",
+      "description": "What the size refers to and where it comes from."
+     },
+     {
+      "name": "sound",
+      "type": "string",
+      "description": "Whether the work has sound. 'not applicable' for paintings and prints."
+     },
+     {
+      "name": "video_url",
+      "type": "string",
+      "format": "uri",
+      "description": "Public address of the full video, where the artist has published it."
+     },
+     {
+      "name": "video_note",
+      "type": "string",
+      "description": "What was found at video_url and when it was checked, or why there is no address."
+     },
+     {
+      "name": "parts",
+      "type": "string",
+      "description": "The parts of an installation."
+     },
+     {
+      "name": "series",
+      "type": "string",
+      "description": "Series or group of works the work belongs to."
+     },
+     {
+      "name": "room",
+      "type": "integer",
+      "description": "Number of the room where the work was shown, 1 to 4.",
+      "constraints": {
+       "required": true
+      }
+     },
+     {
+      "name": "artist_text",
+      "type": "string",
+      "description": "Name of the artist's text that the walk shows with the work. The text itself is not in this dataset."
+     },
+     {
+      "name": "artist_page_en",
+      "type": "string",
+      "description": "Page about the work or its series on the artist's website, in English."
+     },
+     {
+      "name": "artist_page_hu",
+      "type": "string",
+      "description": "Page about the work or its series on the artist's website, in Hungarian."
+     },
+     {
+      "name": "rights_statement",
+      "type": "string",
+      "description": "Rights statement for the work, as a rightsstatements.org address.",
+      "constraints": {
+       "required": true
+      }
+     },
+     {
+      "name": "rights_holder",
+      "type": "string",
+      "description": "Who holds the rights in the work."
+     },
+     {
+      "name": "record_source",
+      "type": "string",
+      "description": "Where the values of the row come from."
+     },
+     {
+      "name": "verification",
+      "type": "string",
+      "description": "How the row was checked. unverified: not checked. by artist: confirmed by Kristóf Szabó. by measurement: checked by a measurement. by source check: checked against a file or the code.",
+      "constraints": {
+       "required": true,
+       "enum": [
+        "unverified",
+        "by artist",
+        "by measurement",
+        "by source check"
+       ]
+      }
+     },
+     {
+      "name": "app_id",
+      "type": "string",
+      "description": "Id of the work in the walk (src/data/exhibition.json in artificial-paradise-digital)."
+     },
+     {
+      "name": "year_version",
+      "type": "integer",
+      "description": "Year of the version shown at MAMŰ, where it differs from year_created. Empty otherwise."
+     }
+    ],
+    "primaryKey": "work_id",
+    "missingValues": [
+     ""
+    ]
+   }
+  },
+  {
+   "name": "hang",
+   "path": "data/hang.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "description": "One record per placed thing: a work on a wall, an installation on the floor, or a part of an installation. Coordinates in metres on the plan of the reconstruction.",
+   "licenses": [
+    {
+     "name": "CC0-1.0",
+     "title": "Creative Commons Zero 1.0",
+     "path": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+   ],
+   "schema": {
+    "fields": [
+     {
+      "name": "hang_id",
+      "type": "string",
+      "description": "Id of the placed thing in this catalogue.",
+      "constraints": {
+       "required": true,
+       "unique": true,
+       "pattern": "^ap-h[0-9]{2}$"
+      }
+     },
+     {
+      "name": "work_id",
+      "type": "string",
+      "description": "Id of the work in works.csv.",
+      "constraints": {
+       "required": true,
+       "pattern": "^ap-w[0-9]{2}$"
+      }
+     },
+     {
+      "name": "work_title",
+      "type": "string",
+      "description": "Title of the work, repeated from works.csv so that a person can read the row. check.py tests that it matches.",
+      "constraints": {
+       "required": true
+      }
+     },
+     {
+      "name": "part",
+      "type": "string",
+      "description": "Which part of the work the row places. 'whole work' where it places all of it.",
+      "constraints": {
+       "required": true
+      }
+     },
+     {
+      "name": "room",
+      "type": "integer",
+      "description": "Number of the room, 1 to 4.",
+      "constraints": {
+       "required": true
+      }
+     },
+     {
+      "name": "support",
+      "type": "string",
+      "description": "Whether the thing is on a wall or on the floor.",
+      "constraints": {
+       "required": true,
+       "enum": [
+        "wall",
+        "floor"
+       ]
+      }
+     },
+     {
+      "name": "faces",
+      "type": "string",
+      "description": "Direction the thing looks towards, as a direction on the plan and not a compass direction. A work that faces south hangs on a north wall. Empty for things on the floor.",
+      "constraints": {
+       "enum": [
+        "north",
+        "south",
+        "east",
+        "west"
+       ]
+      }
+     },
+     {
+      "name": "x_m",
+      "type": "number",
+      "description": "Place of the centre along the plan, in metres. x runs from Room 1 towards Room 4. The origin is Room 1's north wall, 0.35 m west of its west wall face. For the installations on the floor it is the anchor point the walk uses, not a measured centre. Empty where the place is set in the code of the walk and was not copied here."
+     },
+     {
+      "name": "z_m",
+      "type": "number",
+      "description": "Place of the centre down the plan, in metres, from the same origin as x_m. Empty where the place is set in the code of the walk and was not copied here."
+     },
+     {
+      "name": "centre_height_m",
+      "type": "number",
+      "description": "Height of the centre above the floor, in metres. Empty for things on the floor."
+     },
+     {
+      "name": "width_m",
+      "type": "number",
+      "description": "Width as placed in the walk, in metres. Empty for the installations on the floor and the floor projection."
+     },
+     {
+      "name": "height_m",
+      "type": "number",
+      "description": "Height as placed in the walk, in metres. Empty for the installations on the floor and the floor projection."
+     },
+     {
+      "name": "position_status",
+      "type": "string",
+      "description": "How the position is known. measured: taken from a stated measurement or directly from a primary source. inferred: worked out from photographs, the panorama or the room sheet. invented: no evidence. not recorded: the log does not say how the value was reached.",
+      "constraints": {
+       "required": true,
+       "enum": [
+        "measured",
+        "inferred",
+        "invented",
+        "not recorded"
+       ]
+      }
+     },
+     {
+      "name": "position_basis",
+      "type": "string",
+      "description": "What the position rests on."
+     },
+     {
+      "name": "height_status",
+      "type": "string",
+      "description": "How the hanging height is known. measured: taken from a stated measurement or directly from a primary source. inferred: worked out from photographs, the panorama or the room sheet. invented: no evidence. not recorded: the log does not say how the value was reached. not applicable: the thing is on the floor.",
+      "constraints": {
+       "enum": [
+        "measured",
+        "inferred",
+        "invented",
+        "not recorded",
+        "not applicable"
+       ]
+      }
+     },
+     {
+      "name": "height_uncertainty",
+      "type": "string",
+      "description": "Stated uncertainty of the hanging height, or 'not recorded'."
+     },
+     {
+      "name": "height_basis",
+      "type": "string",
+      "description": "What the hanging height rests on."
+     },
+     {
+      "name": "size_status",
+      "type": "string",
+      "description": "How the size is known. measured: taken from a stated measurement or directly from a primary source. inferred: worked out from photographs, the panorama or the room sheet. invented: no evidence. not recorded: the log does not say how the value was reached. Where the room sheet lists a size, measured means that listed size.",
+      "constraints": {
+       "enum": [
+        "measured",
+        "inferred",
+        "invented",
+        "not recorded"
+       ]
+      }
+     },
+     {
+      "name": "size_basis",
+      "type": "string",
+      "description": "What the size rests on."
+     },
+     {
+      "name": "evidence",
+      "type": "string",
+      "description": "Ids from sources.csv, with the name of the photograph in brackets where one is used."
+     },
+     {
+      "name": "verification",
+      "type": "string",
+      "description": "How the row was checked. unverified: not checked. by artist: confirmed by Kristóf Szabó. by measurement: checked by a measurement. by source check: checked against a file or the code.",
+      "constraints": {
+       "required": true,
+       "enum": [
+        "unverified",
+        "by artist",
+        "by measurement",
+        "by source check"
+       ]
+      }
+     },
+     {
+      "name": "note",
+      "type": "string",
+      "description": "Free note."
+     },
+     {
+      "name": "app_id",
+      "type": "string",
+      "description": "Id of the work in the walk (src/data/exhibition.json in artificial-paradise-digital)."
+     }
+    ],
+    "primaryKey": "hang_id",
+    "missingValues": [
+     ""
+    ],
+    "foreignKeys": [
+     {
+      "fields": "work_id",
+      "reference": {
+       "resource": "works",
+       "fields": "work_id"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "sources",
+   "path": "data/sources.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "description": "Register of the sources used for the reconstruction. The sources themselves are not published.",
+   "licenses": [
+    {
+     "name": "CC0-1.0",
+     "title": "Creative Commons Zero 1.0",
+     "path": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+   ],
+   "schema": {
+    "fields": [
+     {
+      "name": "source_id",
+      "type": "string",
+      "description": "Id of the source in this catalogue.",
+      "constraints": {
+       "required": true,
+       "unique": true,
+       "pattern": "^S[0-9]{2}$"
+      }
+     },
+     {
+      "name": "type",
+      "type": "string",
+      "description": "Kind of source, in free words.",
+      "constraints": {
+       "required": true
+      }
+     },
+     {
+      "name": "description",
+      "type": "string",
+      "description": "What the source is.",
+      "constraints": {
+       "required": true
+      }
+     },
+     {
+      "name": "creator",
+      "type": "string",
+      "description": "Who made the source."
+     },
+     {
+      "name": "rights_holder",
+      "type": "string",
+      "description": "Who holds the rights in the source."
+     },
+     {
+      "name": "date",
+      "type": "string",
+      "description": "Date of the source as far as it is known: a day, a month, a year, a span of years, or when it was consulted."
+     },
+     {
+      "name": "extent",
+      "type": "string",
+      "description": "How much there is: number of files, images, texts or accounts."
+     },
+     {
+      "name": "held_at",
+      "type": "string",
+      "description": "Where the source is kept or can be found. A web address for public sources."
+     },
+     {
+      "name": "access",
+      "type": "string",
+      "description": "Whether the source is public, private or shown in the walk.",
+      "constraints": {
+       "required": true
+      }
+     },
+     {
+      "name": "rights_statement",
+      "type": "string",
+      "description": "Rights statement or licence of the source, as a rightsstatements.org address or in words."
+     },
+     {
+      "name": "used_for",
+      "type": "string",
+      "description": "What the source was used for in the reconstruction."
+     },
+     {
+      "name": "note",
+      "type": "string",
+      "description": "Free note."
+     }
+    ],
+    "primaryKey": "source_id",
+    "missingValues": [
+     ""
+    ]
+   }
+  },
+  {
+   "name": "paradata",
+   "path": "data/paradata.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "description": "One record per decision of the reconstruction, with its status, evidence and attribution.",
+   "licenses": [
+    {
+     "name": "CC-BY-4.0",
+     "title": "Creative Commons Attribution 4.0",
+     "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   ],
+   "schema": {
+    "fields": [
+     {
+      "name": "decision_id",
+      "type": "string",
+      "description": "Id of the decision in this catalogue.",
+      "constraints": {
+       "required": true,
+       "unique": true,
+       "pattern": "^ap-d[0-9]{2,3}$"
+      }
+     },
+     {
+      "name": "element",
+      "type": "string",
+      "description": "The part of the reconstruction the decision is about.",
+      "constraints": {
+       "required": true
+      }
+     },
+     {
+      "name": "element_role",
+      "type": "string",
+      "constraints": {
+       "required": true,
+       "enum": [
+        "container",
+        "exhibition",
+        "artwork",
+        "presentation",
+        "record"
+       ]
+      },
+      "description": "container: the gallery as a building. exhibition: things the exhibition put into the gallery that are not works (text sheets, the sheet with the floor plan, wall labels). artwork: the works and their parts. presentation: things that belong to the walk only. record: decisions about the documentation itself."
+     },
+     {
+      "name": "statement",
+      "type": "string",
+      "description": "The decision, in one or two sentences.",
+      "constraints": {
+       "required": true
+      }
+     },
+     {
+      "name": "status",
+      "type": "string",
+      "description": "How the result is known. measured: taken from a stated measurement or directly from a primary source. inferred: worked out from photographs, the panorama or the room sheet. invented: no evidence. not recorded: the log does not say. omitted: it existed in the gallery and was left out. not applicable: the question does not arise.",
+      "constraints": {
+       "required": true,
+       "enum": [
+        "measured",
+        "inferred",
+        "invented",
+        "not recorded",
+        "omitted",
+        "not applicable"
+       ]
+      }
+     },
+     {
+      "name": "uncertainty",
+      "type": "string",
+      "description": "Stated uncertainty, as a figure or in words, or 'not recorded'."
+     },
+     {
+      "name": "evidence_class",
+      "type": "string",
+      "description": "Evidence class C1 to C4 after Binti Musthafa and Jo (2026), https://doi.org/10.23106/dcmi.952627904. Provisional, a cross-reference only.",
+      "constraints": {
+       "enum": [
+        "C1",
+        "C2",
+        "C3",
+        "C4"
+       ]
+      }
+     },
+     {
+      "name": "source_ids",
+      "type": "string",
+      "description": "Ids from sources.csv, separated by semicolons."
+     },
+     {
+      "name": "related_ids",
+      "type": "string",
+      "description": "Ids from works.csv or hang.csv that the decision concerns, or the name of a table. Short forms such as 'ap-w01, 02, 09 to 14' are allowed. Ids from paradata.csv (ap-d…) may also be named, for a decision that another one supersedes or details."
+     },
+     {
+      "name": "related_titles",
+      "type": "string",
+      "description": "Titles of the works named in related_ids, with the part in brackets where the id is a row of hang.csv. For reading only; check.py tests that each title is present."
+     },
+     {
+      "name": "log_attribution",
+      "type": "string",
+      "description": "What the project log (PROGRESS.md) itself says about who decided. 'the owner' is the log's own word; 'not stated' where the log names nobody.",
+      "constraints": {
+       "enum": [
+        "the owner",
+        "not stated"
+       ]
+      }
+     },
+     {
+      "name": "decided_by",
+      "type": "string",
+      "constraints": {
+       "enum": [
+        "artist",
+        "reconstructor",
+        "assistant",
+        "unknown"
+       ]
+      },
+      "description": "Who made the decision. 'assistant' is used only where the reconstructor states that the AI assistant acted without or against her instruction."
+     },
+     {
+      "name": "attribution_basis",
+      "type": "string",
+      "description": "How the value in decided_by is known. log: the project log says so. message: a written message says so. memory: the reconstructor remembers it.",
+      "constraints": {
+       "enum": [
+        "log",
+        "message",
+        "memory"
+       ]
+      }
+     },
+     {
+      "name": "verification",
+      "type": "string",
+      "description": "How the row was checked. unverified: not checked. by artist: confirmed by Kristóf Szabó. by measurement: checked by a measurement. by source check: checked against a file or the code.",
+      "constraints": {
+       "required": true,
+       "enum": [
+        "unverified",
+        "by artist",
+        "by measurement",
+        "by source check"
+       ]
+      }
+     },
+     {
+      "name": "log_ref",
+      "type": "string",
+      "description": "Where the decision is recorded: a line of PROGRESS.md at a named commit, or a file of the code.",
+      "constraints": {
+       "required": true
+      }
+     },
+     {
+      "name": "note",
+      "type": "string",
+      "description": "Free note."
+     }
+    ],
+    "primaryKey": "decision_id",
+    "missingValues": [
+     ""
+    ]
+   }
+  },
+  {
+   "name": "tools",
+   "path": "data/tools.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "licenses": [
+    {
+     "name": "CC0-1.0",
+     "title": "Creative Commons Zero 1.0",
+     "path": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+   ],
+   "description": "One record per program, library or service used to make or to run the reconstruction, with its version and the evidence for it.",
+   "schema": {
+    "fields": [
+     {
+      "name": "tool_id",
+      "type": "string",
+      "description": "Id of the tool in this catalogue.",
+      "constraints": {
+       "required": true,
+       "unique": true,
+       "pattern": "^T[0-9]{2}$"
+      }
+     },
+     {
+      "name": "name",
+      "type": "string",
+      "description": "Name of the program, library or service.",
+      "constraints": {
+       "required": true
+      }
+     },
+     {
+      "name": "version",
+      "type": "string",
+      "description": "Version as recorded. 'not recorded' where no file states it.",
+      "constraints": {
+       "required": true
+      }
+     },
+     {
+      "name": "version_basis",
+      "type": "string",
+      "description": "The file that states the version."
+     },
+     {
+      "name": "kind",
+      "type": "string",
+      "description": "Kind of tool.",
+      "constraints": {
+       "required": true,
+       "enum": [
+        "runtime library",
+        "build tool",
+        "asset tool",
+        "language runtime",
+        "command-line tool",
+        "browser API",
+        "version control",
+        "hosting",
+        "hosted service",
+        "AI assistant",
+        "image editor",
+        "camera",
+        "video software"
+       ]
+      }
+     },
+     {
+      "name": "runs_where",
+      "type": "string",
+      "description": "visitor's browser: when someone opens the walk. build machine: where the site and its assets were prepared. hosted service: on a provider's servers.",
+      "constraints": {
+       "required": true,
+       "enum": [
+        "visitor's browser",
+        "build machine",
+        "hosted service",
+        "artist's computer",
+        "in the gallery"
+       ]
+      }
+     },
+     {
+      "name": "role",
+      "type": "string",
+      "description": "What the tool was used for.",
+      "constraints": {
+       "required": true
+      }
+     },
+     {
+      "name": "first_date",
+      "type": "string",
+      "description": "Date of the first commit that names the tool.",
+      "constraints": {
+       "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+      }
+     },
+     {
+      "name": "first_commit",
+      "type": "string",
+      "description": "Short id of that commit in artificial-paradise-digital.",
+      "constraints": {
+       "pattern": "^[0-9a-f]{7}$"
+      }
+     },
+     {
+      "name": "licence",
+      "type": "string",
+      "description": "Licence as stated in package-lock.json. 'not recorded' where the repository does not state it."
+     },
+     {
+      "name": "evidence",
+      "type": "string",
+      "description": "Files in artificial-paradise-digital that show the tool was used, or who stated it.",
+      "constraints": {
+       "required": true
+      }
+     },
+     {
+      "name": "note",
+      "type": "string",
+      "description": "Free note."
+     }
+    ],
+    "primaryKey": "tool_id",
+    "missingValues": [
+     ""
+    ]
+   }
+  },
+  {
+   "name": "process",
+   "path": "data/process.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "licenses": [
+    {
+     "name": "CC-BY-4.0",
+     "title": "Creative Commons Attribution 4.0",
+     "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   ],
+   "description": "One record per technical step of the reconstruction: what was done, with which tools, from which sources, and how well the step is recorded. Derived from the scripts and the commit history of artificial-paradise-digital and from PROGRESS.md.",
+   "schema": {
+    "fields": [
+     {
+      "name": "step_id",
+      "type": "string",
+      "description": "Id of the step in this catalogue.",
+      "constraints": {
+       "required": true,
+       "unique": true,
+       "pattern": "^P[0-9]{2}$"
+      }
+     },
+     {
+      "name": "phase",
+      "type": "string",
+      "description": "Phase of the work the step belongs to.",
+      "constraints": {
+       "required": true,
+       "enum": [
+        "1 measuring",
+        "2 rooms",
+        "3 images",
+        "4 textures",
+        "5 videos",
+        "6 installations",
+        "7 rendering",
+        "8 sound",
+        "9 interface",
+        "10 build and hosting",
+        "11 corrections"
+       ]
+      }
+     },
+     {
+      "name": "order",
+      "type": "integer",
+      "description": "Reading order. The dates give the order in time.",
+      "constraints": {
+       "required": true
+      }
+     },
+     {
+      "name": "title",
+      "type": "string",
+      "description": "Short name of the step.",
+      "constraints": {
+       "required": true
+      }
+     },
+     {
+      "name": "what_was_done",
+      "type": "string",
+      "description": "What was done in the step.",
+      "constraints": {
+       "required": true
+      }
+     },
+     {
+      "name": "tool_ids",
+      "type": "string",
+      "description": "Ids from tools.csv, or 'not recorded'."
+     },
+     {
+      "name": "script_or_module",
+      "type": "string",
+      "description": "File in artificial-paradise-digital."
+     },
+     {
+      "name": "source_ids",
+      "type": "string",
+      "description": "Ids from sources.csv that the step takes in."
+     },
+     {
+      "name": "output",
+      "type": "string",
+      "description": "What the step produced: files in artificial-paradise-digital or a part of the walk."
+     },
+     {
+      "name": "first_date",
+      "type": "string",
+      "description": "Date of the first commit of the step.",
+      "constraints": {
+       "required": true,
+       "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+      }
+     },
+     {
+      "name": "first_commit",
+      "type": "string",
+      "description": "Short id of the first commit of the step in artificial-paradise-digital.",
+      "constraints": {
+       "required": true,
+       "pattern": "^[0-9a-f]{7}$"
+      }
+     },
+     {
+      "name": "last_date",
+      "type": "string",
+      "description": "Date of the last commit that changed its files.",
+      "constraints": {
+       "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+      }
+     },
+     {
+      "name": "record",
+      "type": "string",
+      "description": "script in repository: the step can be read as code and run again. code in the walk: the step is part of the running site. log only: PROGRESS.md or a commit message describes it and no working is kept. not recorded: neither.",
+      "constraints": {
+       "required": true,
+       "enum": [
+        "script in repository",
+        "code in the walk",
+        "log only",
+        "not recorded"
+       ]
+      }
+     },
+     {
+      "name": "rerun",
+      "type": "string",
+      "description": "Whether the step can be run again from the public repository alone.",
+      "constraints": {
+       "required": true,
+       "enum": [
+        "yes",
+        "needs private sources",
+        "no"
+       ]
+      }
+     },
+     {
+      "name": "related_decisions",
+      "type": "string",
+      "description": "Ids from paradata.csv."
+     },
+     {
+      "name": "note",
+      "type": "string",
+      "description": "Free note."
+     }
+    ],
+    "primaryKey": "step_id",
+    "missingValues": [
+     ""
+    ]
+   }
+  },
+  {
+   "name": "questions",
+   "path": "data/questions.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "licenses": [
+    {
+     "name": "CC-BY-4.0",
+     "title": "Creative Commons Attribution 4.0",
+     "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   ],
+   "description": "Register of what still has to be checked, and by whom. An answered question keeps its answer and date.",
+   "schema": {
+    "fields": [
+     {
+      "name": "question_id",
+      "type": "string",
+      "constraints": {
+       "required": true,
+       "unique": true,
+       "pattern": "^Q[0-9]{2}$"
+      }
+     },
+     {
+      "name": "for",
+      "type": "string",
+      "constraints": {
+       "required": true,
+       "enum": [
+        "artist",
+        "reconstructor"
+       ]
+      }
+     },
+     {
+      "name": "about",
+      "type": "string",
+      "description": "Ids or table names the question is about.",
+      "constraints": {
+       "required": true
+      }
+     },
+     {
+      "name": "question_en",
+      "type": "string",
+      "constraints": {
+       "required": true
+      }
+     },
+     {
+      "name": "question_hu",
+      "type": "string",
+      "description": "The question as put to the artist, in Hungarian."
+     },
+     {
+      "name": "status",
+      "type": "string",
+      "constraints": {
+       "required": true,
+       "enum": [
+        "open",
+        "answered"
+       ]
+      }
+     },
+     {
+      "name": "answer",
+      "type": "string"
+     },
+     {
+      "name": "answered_on",
+      "type": "string",
+      "constraints": {
+       "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+      }
+     },
+     {
+      "name": "note",
+      "type": "string"
+     }
+    ],
+    "primaryKey": "question_id",
+    "missingValues": [
+     ""
+    ]
+   }
+  },
+  {
+   "name": "references",
+   "path": "data/references.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "licenses": [
+    {
+     "name": "CC0-1.0",
+     "title": "Creative Commons Zero 1.0",
+     "path": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+   ],
+   "description": "People, places, organisations and texts named in the exhibition's texts (the opening speech, the artist's texts, the credits), with the links the digital exhibition lays over those texts.",
+   "schema": {
+    "fields": [
+     {
+      "name": "ref_id",
+      "type": "string",
+      "description": "Id of the reference in this catalogue.",
+      "constraints": {
+       "required": true,
+       "unique": true,
+       "pattern": "^R[0-9]{2}$"
+      }
+     },
+     {
+      "name": "label_en",
+      "type": "string",
+      "description": "Name of the person, place, organisation or text, in English."
+     },
+     {
+      "name": "label_hu",
+      "type": "string",
+      "description": "The same in Hungarian."
+     },
+     {
+      "name": "type",
+      "type": "string",
+      "description": "person, place, organisation or text.",
+      "constraints": {
+       "required": true,
+       "enum": [
+        "person",
+        "place",
+        "organisation",
+        "text"
+       ]
+      }
+     },
+     {
+      "name": "date_in_text",
+      "type": "string",
+      "description": "Date the exhibition's texts give or imply, in words."
+     },
+     {
+      "name": "mentioned_in",
+      "type": "string",
+      "description": "Which text names it, with its id from sources.csv."
+     },
+     {
+      "name": "related_works",
+      "type": "string",
+      "description": "Ids from works.csv that the text belongs to."
+     },
+     {
+      "name": "room",
+      "type": "string",
+      "description": "Room of those works, 1 to 4."
+     },
+     {
+      "name": "anchor_en",
+      "type": "string",
+      "description": "The words in the English text that the link sits on."
+     },
+     {
+      "name": "anchor_hu",
+      "type": "string",
+      "description": "The words in the Hungarian text that the link sits on."
+     },
+     {
+      "name": "url_en",
+      "type": "string",
+      "description": "English Wikipedia article."
+     },
+     {
+      "name": "url_hu",
+      "type": "string",
+      "description": "Hungarian Wikipedia article."
+     },
+     {
+      "name": "url_primary",
+      "type": "string",
+      "description": "The primary source or the organisation's own site."
+     },
+     {
+      "name": "wikidata",
+      "type": "string",
+      "description": "Wikidata item (Q number)."
+     },
+     {
+      "name": "citation",
+      "type": "string",
+      "description": "Bibliographic citation for a text."
+     },
+     {
+      "name": "themes_proposed",
+      "type": "string",
+      "description": "Ids of the themes (T1 to T6) proposed for it. Themes are not tools: tool ids have two digits (T01)."
+     },
+     {
+      "name": "link_basis",
+      "type": "string",
+      "description": "Who chose each link and how it was checked."
+     },
+     {
+      "name": "note",
+      "type": "string",
+      "description": "Free note."
+     },
+     {
+      "name": "subtype",
+      "type": "string",
+      "description": "Kind of place or organisation, where it matters."
+     },
+     {
+      "name": "subtype_basis",
+      "type": "string",
+      "description": "Where the subtype comes from."
+     }
+    ],
+    "primaryKey": "ref_id",
+    "missingValues": [
+     ""
+    ]
+   }
+  }
+ ]
+}
