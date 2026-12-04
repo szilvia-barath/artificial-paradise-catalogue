@@ -1,0 +1,15 @@
+# How many decisions have each status? Withdrawn decisions are counted apart.
+PREFIX ap: <https://szilvia-barath.github.io/artificial-paradise-catalogue/vocab/>
+PREFIX hico: <http://purl.org/emmedi/hico/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX cito: <http://purl.org/spar/cito/>
+PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?status (COUNT(?d) AS ?current) (COUNT(?w) AS ?withdrawn) WHERE {
+  ?d0 a prov:Activity ; hico:hasInterpretationType ?s .
+  ?s skos:prefLabel ?status .
+  BIND(IF(EXISTS { ?d0 ap:withdrawnOn ?x }, ?unbound, ?d0) AS ?d)
+  BIND(IF(EXISTS { ?d0 ap:withdrawnOn ?x }, ?d0, ?unbound) AS ?w)
+} GROUP BY ?status ORDER BY DESC(?current)

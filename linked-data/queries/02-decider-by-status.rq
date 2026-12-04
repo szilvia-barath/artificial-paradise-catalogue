@@ -1,0 +1,13 @@
+# Who decided, by status. "unknown" is a decider too: the log does not say.
+PREFIX ap: <https://szilvia-barath.github.io/artificial-paradise-catalogue/vocab/>
+PREFIX hico: <http://purl.org/emmedi/hico/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX cito: <http://purl.org/spar/cito/>
+PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?decider ?status (COUNT(DISTINCT ?d) AS ?n) WHERE {
+  ?d a prov:Activity ; hico:hasInterpretationType/skos:prefLabel ?status ;
+     prov:qualifiedAssociation [ prov:hadRole ap:decider ; prov:agent/rdfs:label ?decider ] .
+} GROUP BY ?decider ?status ORDER BY ?decider ?status

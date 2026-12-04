@@ -27,9 +27,13 @@ The working copies are Google Sheets. These files are exports of them, made on 3
 
 `python scripts/check.py` checks every table against `datapackage.json`: allowed values, ids, links between the tables, number formats and UTF-8. `python scripts/check.py --release` also stops on empty attribution cells and on `[confirm]` notes. It needs Python 3.8 or later and nothing else. The same schema can be checked with [Frictionless](https://framework.frictionlessdata.io/): `frictionless validate datapackage.json`.
 
+## Linked data (draft)
+
+`linked-data/` turns the tables into RDF (HiCO, PROV-O, CiTO, CIDOC CRM), checks the result with SHACL shapes and answers eight questions with SPARQL: who decided what, which decisions were withdrawn, which heights have a range. See `linked-data/MAPPING.md`. This part is a draft for version 0.2 and is not in version 0.1.
+
 ## Licences
 
-Metadata (works, hang, sources, tools, references): CC0 1.0. Paradata, process, questions and these notes: CC BY 4.0. The script: MIT. The artworks, photographs, videos and texts are In Copyright and are not in this repository. See `LICENSE`.
+Metadata (works, hang, sources, tools, references): CC0 1.0. Paradata, process, questions and these notes: CC BY 4.0. The scripts: MIT. The vocabulary, shapes and queries: CC BY 4.0. The artworks, photographs, videos and texts are In Copyright and are not in this repository. See `LICENSE`.
 
 ## Limits
 

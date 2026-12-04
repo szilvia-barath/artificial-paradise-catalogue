@@ -1,0 +1,14 @@
+# For each status: how many decisions cite at least one source, and how many cite none.
+PREFIX ap: <https://szilvia-barath.github.io/artificial-paradise-catalogue/vocab/>
+PREFIX hico: <http://purl.org/emmedi/hico/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX cito: <http://purl.org/spar/cito/>
+PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?status (SUM(?has) AS ?withSource) (COUNT(?d) - SUM(?has) AS ?noSource) WHERE {
+  ?d a prov:Activity ; hico:hasInterpretationType/skos:prefLabel ?status .
+  FILTER NOT EXISTS { ?d ap:withdrawnOn ?w }
+  BIND(IF(EXISTS { ?d cito:citesAsEvidence ?s }, 1, 0) AS ?has)
+} GROUP BY ?status ORDER BY ?status

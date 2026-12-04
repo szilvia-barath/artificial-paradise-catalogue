@@ -1,0 +1,143 @@
+@prefix sh:      <http://www.w3.org/ns/shacl#> .
+@prefix ap:      <https://szilvia-barath.github.io/artificial-paradise-catalogue/vocab/> .
+@prefix apsh:    <https://szilvia-barath.github.io/artificial-paradise-catalogue/shapes/> .
+@prefix hico:    <http://purl.org/emmedi/hico/> .
+@prefix cito:    <http://purl.org/spar/cito/> .
+@prefix crm:     <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix prov:    <http://www.w3.org/ns/prov#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+
+# SHACL shapes for the linked-data version of the catalogue (draft 0.2).
+# Violations stop the build; warnings are listed in out/shacl-report.txt.
+# Licence: CC BY 4.0, Szilvia Baráth.
+
+# ------------------------------------------------------------- a decision
+
+apsh:Decision a sh:NodeShape ;
+    sh:targetClass prov:Activity ;
+    rdfs:comment "One row of paradata.csv." ;
+    sh:property [
+        sh:path dcterms:identifier ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:pattern "^ap-d[0-9]+$" ;
+        sh:message "A decision needs one id of the form ap-dNN." ] ;
+    sh:property [
+        sh:path dcterms:description ; sh:minCount 1 ;
+        sh:message "A decision needs its statement." ] ;
+    sh:property [
+        sh:path hico:hasInterpretationType ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:in ( ap:measured ap:inferred ap:invented ap:omitted ap:not-recorded ap:not-applicable ) ;
+        sh:message "A decision needs exactly one status." ] ;
+    sh:property [
+        sh:path ap:elementRole ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:in ( ap:container ap:exhibition ap:artwork ap:presentation ap:record ) ] ;
+    sh:property [
+        sh:path ap:verificationMethod ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:in ( ap:unverified ap:by-artist ap:by-measurement ap:by-source-check ) ] ;
+    sh:property [
+        sh:path hico:hasInterpretationCriterion ; sh:maxCount 1 ;
+        sh:in ( ap:C1 ap:C2 ap:C3 ap:C4 ) ] ;
+    sh:property [
+        sh:path prov:qualifiedAssociation ; sh:minCount 1 ;
+        sh:node apsh:Association ] ;
+    sh:property [
+        sh:path prov:qualifiedAssociation ;
+        sh:qualifiedValueShape [ sh:path prov:hadRole ; sh:hasValue ap:decider ] ;
+        sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ;
+        sh:message "A decision needs exactly one decider, 'unknown' included." ] ;
+    sh:property [
+        sh:path cito:citesAsEvidence ; sh:class crm:E31_Document ] ;
+    sh:property [
+        sh:path dcterms:isReplacedBy ; sh:maxCount 1 ; sh:class prov:Activity ] .
+
+apsh:Association a sh:NodeShape ;
+    sh:property [ sh:path prov:agent ; sh:minCount 1 ; sh:maxCount 1 ; sh:class prov:Agent ] ;
+    sh:property [ sh:path prov:hadRole ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:in ( ap:decider ap:log-author ap:verifier ) ] ;
+    sh:property [ sh:path ap:attributionBasis ; sh:maxCount 1 ;
+        sh:in ( ap:basis-log ap:basis-message ap:basis-memory ) ] .
+
+# Every decider association says how the decider is known.
+apsh:DeciderBasis a sh:NodeShape ;
+    sh:targetObjectsOf prov:qualifiedAssociation ;
+    sh:sparql [
+        sh:message "A decider association needs an attribution basis (log, message or memory)." ;
+        sh:select """
+            PREFIX prov: <http://www.w3.org/ns/prov#>
+            PREFIX ap: <https://szilvia-barath.github.io/artificial-paradise-catalogue/vocab/>
+            SELECT $this WHERE {
+                $this prov:hadRole ap:decider .
+                FILTER NOT EXISTS { $this ap:attributionBasis ?b }
+            }""" ] .
+
+# Measured or inferred, but no source cited and never checked: allowed, flagged.
+apsh:EvidenceWarning a sh:NodeShape ;
+    sh:targetClass prov:Activity ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        sh:message "Measured or inferred, with no source cited and not verified." ;
+        sh:select """
+            PREFIX hico: <http://purl.org/emmedi/hico/>
+            PREFIX cito: <http://purl.org/spar/cito/>
+            PREFIX ap: <https://szilvia-barath.github.io/artificial-paradise-catalogue/vocab/>
+            SELECT $this WHERE {
+                $this hico:hasInterpretationType ?s .
+                FILTER (?s IN (ap:measured, ap:inferred))
+                FILTER NOT EXISTS { $this cito:citesAsEvidence ?src }
+                $this ap:verificationMethod ap:unverified .
+            }""" ] .
+
+# A spreadsheet error must never reach the data.
+apsh:NoSheetErrors a sh:NodeShape ;
+    sh:targetClass prov:Activity , ap:Placement ;
+    sh:sparql [
+        sh:message "A cell holds a spreadsheet error such as #ERROR! or #REF!." ;
+        sh:select """
+            SELECT $this ?value WHERE {
+                $this ?p ?value .
+                FILTER (isLiteral(?value) && REGEX(STR(?value), "^#(ERROR!|REF!|N/A|VALUE!|NAME\\\\?|DIV/0!)"))
+            }""" ] .
+
+# ------------------------------------------------------------- a placement (hang.csv)
+
+apsh:Placement a sh:NodeShape ;
+    sh:targetClass ap:Placement ;
+    sh:property [ sh:path dcterms:identifier ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^ap-h[0-9]+$" ] ;
+    sh:property [ sh:path crm:P140_assigned_attribute_to ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:class crm:E22_Human-Made_Object ] ;
+    sh:property [ sh:path ap:room ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ;
+        sh:minInclusive 1 ; sh:maxInclusive 4 ] ;
+    sh:property [ sh:path ap:positionStatus ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:in ( ap:measured ap:inferred ap:invented ap:omitted ap:not-recorded ap:not-applicable ) ] ;
+    sh:property [ sh:path ap:xMetres ; sh:maxCount 1 ; sh:datatype xsd:decimal ] ;
+    sh:property [ sh:path ap:zMetres ; sh:maxCount 1 ; sh:datatype xsd:decimal ] ;
+    sh:property [ sh:path ap:centreHeight ; sh:maxCount 1 ; sh:node apsh:Dimension ] ;
+    sh:property [ sh:path crm:P43_has_dimension ; sh:node apsh:Dimension ] .
+
+apsh:Dimension a sh:NodeShape ;
+    sh:property [ sh:path crm:P90_has_value ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ;
+        sh:minExclusive 0 ] ;
+    sh:property [ sh:path crm:P91_has_unit ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path crm:P2_has_type ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:sparql [
+        sh:message "Lower limit, value and upper limit must be in order, and come as a pair." ;
+        sh:select """
+            PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
+            SELECT $this WHERE {
+                $this crm:P90_has_value ?v .
+                OPTIONAL { $this crm:P90a_has_lower_value_limit ?lo }
+                OPTIONAL { $this crm:P90b_has_upper_value_limit ?hi }
+                FILTER ( (BOUND(?lo) && !BOUND(?hi)) || (!BOUND(?lo) && BOUND(?hi))
+                         || (BOUND(?lo) && ?lo > ?v) || (BOUND(?hi) && ?hi < ?v) )
+            }""" ] .
+
+# ------------------------------------------------------------- a work
+
+apsh:Work a sh:NodeShape ;
+    sh:targetClass crm:E22_Human-Made_Object ;
+    sh:property [ sh:path dcterms:identifier ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^ap-w[0-9]+$" ] ;
+    sh:property [ sh:path rdfs:label ; sh:minCount 1 ] ;
+    sh:property [ sh:path dcterms:rights ; sh:minCount 1 ;
+        sh:message "Every work needs its rights statement." ] .
